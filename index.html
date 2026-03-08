@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Birthday Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6
+
+
+
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="dark">
+
+    <div class="ambient-glow glow-1"></div><div class="ambient-glow glow-2"></div><div class="ambient-glow glow-3"></div>
+    <canvas id="fx-canvas"></canvas>
+    <div id="dom-fx"></div>
+
+    <section id="landing" class="section">
+        <h1 class="hero-title">Create Your Birthday<br><span class="text-gradient">Celebration Dashboard</span></h1>
+        <p class="subtitle">Enter your details to generate your personalized premium birthday dashboard.</p>
+        <button id="btn-start" class="btn-primary">Start Celebration ✨</button>
+    </section>
+
+    <section id="input-section" class="section" style="padding-top: 20px;">
+        <div class="glass form-card">
+            <h2 style="margin-bottom: 5px; text-align: center;">Welcome Aboard</h2>
+            <p style="text-align: center; color: var(--text-muted); margin-bottom: 30px; font-size: 0.9rem;">Please provide your details below.</p>
+            <form id="details-form">
+                <div class="form-group">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" id="inp-name" class="form-control" placeholder="e.g. Sarah Connor" required autocomplete="off">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Date of Birth</label>
+                    <input type="date" id="inp-dob" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Profile Photo (Optional)</label>
+                    <div class="upload-wrapper" id="drop-zone">
+                        <div class="upload-inner">
+                            <i class="fas fa-cloud-upload-alt upload-icon-large"></i>
+                            <p style="font-size: 1rem; font-weight: 600;">Choose File <span style="font-weight: 400; color: var(--text-muted);">or drag & drop</span></p>
+                            <p style="font-size: 0.8rem; color: var(--text-muted);">SVG, PNG, JPG (Max 5MB)</p>
+                        </div>
+                        <input type="file" id="inp-photo" accept="image/*" hidden>
+                        <div class="preview-container" id="preview-box">
+                            <img id="preview-img" class="preview-avatar" src="" alt="preview">
+                            <button type="button" class="btn-remove-photo" id="btn-rm-photo"><i class="fas fa-trash-alt"></i> Change Photo</button>
+                        </div>
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary" style="width: 100%; margin-top: 10px;">Generate Dashboard</button>
+            </form>
+        </div>
+    </section>
+
+    <section id="dashboard" class="section">
+        <nav class="navbar">
+            <div class="nav-brand"><span style="font-size:1.8rem;">🎉</span> BDay<span class="text-gradient">OS</span></div>
+            <div class="nav-right">
+                <button class="theme-toggle" id="theme-btn" title="Toggle Theme"><i class="fas fa-sun"></i></button>
+                <div class="nav-user"><span id="nav-name">Name</span><img id="nav-avatar" class="nav-avatar" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2364748b'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>" alt="User"></div>
+            </div>
+        </nav>
+        <div class="dash-grid">
+            <div style="display: flex; flex-direction: column; gap: 25px;">
+                <div class="glass widget" style="text-align: center;">
+                    <img id="dash-avatar" class="p-avatar" src="" alt="Profile">
+                    <h2 class="p-name" id="dash-name">Name</h2>
+                    <p class="p-dob" id="dash-dob-txt">Jan 1</p>
+                    <div class="zodiac-tag" id="dash-zodiac">Zodiac</div>
+                    <div class="cake-3d" id="dash-cake"><div class="flm"></div><div class="cndl"></div><div class="tier t3"></div><div class="tier t2"></div><div class="tier t1"></div></div>
+                </div>
+                <div class="glass widget cd-widget">
+                    <div class="cd-title" id="cd-title">Syncing...</div>
+                    <div class="cd-flex">
+                        <div class="cd-box"><span class="cd-num" id="cd-d">00</span><span class="cd-lbl">Days</span></div>
+                        <div class="cd-box"><span class="cd-num" id="cd-h">00</span><span class="cd-lbl">Hours</span></div>
+                        <div class="cd-box"><span class="cd-num" id="cd-m">00</span><span class="cd-lbl">Mins</span></div>
+                        <div class="cd-box"><span class="cd-num" id="cd-s">00</span><span class="cd-lbl">Secs</span></div>
+                    </div>
+                </div>
+            </div>
+            <div class="right-col">
+                <div class="glass widget msg-widget">
+                    <h1 class="msg-title text-gradient" id="dash-msg-title">Loading...</h1>
+                    <p class="msg-text" id="dash-msg-text">Analyzing temporal data...</p>
+                    <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:20px;">
+                        <button class="btn-outline" id="btn-audio"><i class="fas fa-volume-up"></i> Play Wish</button>
+                        <button class="btn-outline" id="btn-dl-card"><i class="fas fa-image"></i> Download Card</button>
+                        <button class="btn-outline" id="btn-wa"><i class="fab fa-whatsapp"></i> WhatsApp</button>
+                        <button class="btn-outline" id="btn-copy"><i class="fas fa-copy"></i> Copy Link</button>
+                    </div>
+                </div>
+                <div class="analytics-grid">
+                    <div class="stat-card"><div class="stat-icon ic-1"><i class="fas fa-calendar-alt"></i></div><div class="stat-info"><span class="stat-val" id="st-age">0</span><span class="stat-lbl">Exact Age</span></div></div>
+                    <div class="stat-card"><div class="stat-icon ic-2"><i class="fas fa-moon"></i></div><div class="stat-info"><span class="stat-val" id="st-mo">0</span><span class="stat-lbl">Months Lived</span></div></div>
+                    <div class="stat-card"><div class="stat-icon ic-3"><i class="fas fa-calendar-week"></i></div><div class="stat-info"><span class="stat-val" id="st-wk">0</span><span class="stat-lbl">Weeks Lived</span></div></div>
+                    <div class="stat-card"><div class="stat-icon ic-4"><i class="fas fa-sun"></i></div><div class="stat-info"><span class="stat-val" id="st-day">0</span><span class="stat-lbl">Days Lived</span></div></div>
+                </div>
+                <div class="bottom-widgets">
+                    <div class="glass widget">
+                        <h3 style="margin-bottom: 20px;">Smart Insights</h3>
+                        <div class="fact-item"><div class="f-icon">❤️</div><div class="f-txt">Your heart has beaten approx <strong id="f-heart">0</strong> times.</div></div>
+                        <div class="fact-item"><div class="f-icon">💤</div><div class="f-txt">You've spent approx <strong id="f-sleep">0</strong> years sleeping.</div></div>
+                        <div class="fact-item"><div class="f-icon">🌍</div><div class="f-txt">Traveled <strong id="f-space">0</strong> M miles around the sun.</div></div>
+                    </div>
+                    <div class="glass widget">
+                        <div style="display:flex; justify-content:space-between; align-items:center;"><h3>Pop the Balloons</h3><span style="font-size:0.9rem; font-weight:700; color:var(--secondary);" id="mg-score">0/10</span></div>
+                        <p style="font-size:0.8rem; color:var(--text-muted); margin-top:5px;">System diagnostic test</p>
+                        <div class="game-area" id="game-area"></div>
+                        <p id="mg-done" style="display:none; color:var(--primary); font-weight:700; margin-top:10px; text-align:center;">Birthday Celebration Completed 🎉</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <canvas id="gen-canvas" width="1200" height="630" style="display:none;"></canvas>
+
+    <script src="./script.js"></script>
+</body>
+</html>
